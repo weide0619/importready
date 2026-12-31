@@ -1,0 +1,6 @@
+﻿doc,source,destination,sku,uom,qty
+T1,JB,KL,001,PCS,3
+,,,002,BOX,1
+T2,JB,JB,001,PCS,2
+T3,KL,JB,002,PCS,1
+,,,1,PCS,4

@@ -1,0 +1,4 @@
+tests/fixtures/** -text -diff
+demo-data/*.csv -text -diff
+*.png binary
+*.gif binary

@@ -1,0 +1,6 @@
+﻿key,status,reason
+row2,PASS,首行合法
+row3,PASS,T1合法续行
+row4,FLAG,源目标仓相同
+row5,FLAG,单位应为BOX
+row6,FLAG,商品1不等于001

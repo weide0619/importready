@@ -1,0 +1,33 @@
+name: Stock transfer review
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: uv sync --frozen
+      - run: uv run ruff check backend tests scripts && uv run ruff format --check backend tests scripts
+      - run: uv run pytest --cov=backend/app --cov-fail-under=85
+      - working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+          export PATH="$GITHUB_WORKSPACE/.venv/bin:$PATH"
+          npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: importready-review
+          path: frontend/test-results/
+          retention-days: 7
