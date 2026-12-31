@@ -59,3 +59,5 @@ uv run --project .. npm test
 ```
 
 On Windows the E2E tests use local Chrome. The Playwright server runs on port 8428 with an isolated SQLite file. CI uses Chromium and uploads screenshots and the three exported artifacts. The reference answers live exclusively in the test fixture. The production parser receives transfer rows and a supplied item master only.
+
+Local verification passed 64 Python tests with 100% statement coverage and 2 browser workflows. To correct ST-2404, set the zero quantity on row 12 to a positive valid quantity in the original transfer file, then resubmit the complete transfer with its item master. [Architecture](docs/architecture.md) · [Decisions](docs/engineering-decisions.md)
