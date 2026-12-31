@@ -1,5 +1,7 @@
 # ImportReady
 
+[![CI](https://github.com/weide0619/importready/actions/workflows/ci.yml/badge.svg)](https://github.com/weide0619/importready/actions/workflows/ci.yml)
+
 An Excel and CSV review desk for warehouse transfers. It keeps complete transfers together when one line fails validation. Operators can inspect the source row, compare proposed edits and download separate files for import and correction.
 
 [Desktop view](docs/desktop.png) · [Phone view](docs/mobile.png) · [Change review](docs/changes.png) · [Engineering decisions](docs/engineering-decisions.md)
